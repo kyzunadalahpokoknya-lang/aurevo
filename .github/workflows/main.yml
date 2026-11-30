@@ -26,10 +26,20 @@ jobs:
         with:
           channel: stable
 
+      - name: Arrange Flutter files
+        run: |
+          mkdir -p lib
+          for f in ./*.dart; do
+            if [ -f "$f" ]; then
+              mv "$f" lib/
+            fi
+          done
+          test -f lib/main.dart
+
       - name: Prepare Android
         run: |
           if [ ! -d android ]; then
-            flutter create . --platforms=android --org com.aurevo --project-name app
+            flutter create . --platforms=android --org com.aurevo
           fi
 
       - name: Get dependencies
